@@ -3,6 +3,8 @@
 A Python tool for detecting and analyzing **EtherHiding** attacks, a technique that conceals malicious redirect URLs in
 Ethereum smart contracts.
 
+See the [research article](https://paragraph.com/@blockmage/unmasking-etherhiding) for more information.
+
 ## Overview
 
 `ether_unhide` automatically identifies and extracts hidden phishing URLs from blockchain-based redirect contracts.
@@ -127,7 +129,8 @@ feature:
 4. Export addresses and analyze with `ether_unhide`.
 
 This tool accompanies research on EtherHiding attacks discovered independently in January 2025. For detailed technical
-analysis and threat intelligence, see the accompanying [research article](https://blockmage.dev).
+analysis and threat intelligence, see the accompanying
+[research article](https://paragraph.com/@blockmage/unmasking-etherhiding).
 
 ### Sample Findings
 
