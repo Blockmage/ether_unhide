@@ -1,0 +1,30 @@
+{
+  "editor.formatOnSaveMode": "file",
+  "editor.formatOnSave": true,
+  "editor.insertSpaces": true,
+
+  "[markdown][python][shellscript][toml][json][jsonc][yaml][nix]": {
+    "editor.formatOnSave": false
+  },
+
+  "emeraldwalk.runonsave": {
+    "showElapsed": true,
+    "commands": [
+      {
+        "cmd": "${workspaceFolder}/.vscode/bin/on_save.sh ${file}",
+        "match": "\\.nix|\\.py|\\.md|\\.toml|\\.json|\\.jsonc|\\.yml|\\.yaml|\\.sh|Dockerfile"
+      }
+    ]
+  },
+
+  "python-envs.pythonProjects": [],
+  "python.useEnvironmentsExtension": true,
+
+  "python.testing.pytestArgs": ["."],
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+
+  "python.analysis.autoImportCompletions": true,
+
+  "python.autoComplete.extraPaths": ["${workspaceFolder}/.venv/lib/python3.13/site-packages"]
+}

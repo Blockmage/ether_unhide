@@ -1,0 +1,15 @@
+[
+  {
+    "creation_tx_hash": "0xb3d1a431d1d186bbf9756c80d079beaa88e4edf65cec49ee9916df8a6a2734cde1",
+    "contract_address": "0xad8bcd576470deb183dff61b557e3ab37e5f2e73",
+    "chain_name": "Ethereum",
+    "chain_id": 1,
+    "network_id": 1,
+    "explorer_url": "https://etherscan.io",
+    "native_currency": {
+      "decimals": 18,
+      "name": "Ether",
+      "symbol": "ETH"
+    }
+  }
+]

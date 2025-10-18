@@ -1,0 +1,213 @@
+[project.urls]
+GitHub = "https://github.com/Blockmage/ether_unhide"
+
+[project.scripts]
+ether-unhide = "ether_unhide:main"
+
+[project]
+license = { text = "Apache-2.0" }
+name = "ether-unhide"
+readme = "README.md"
+requires-python = ">=3.13"
+version = "0.1.0"
+
+description = "A Python tool for detecting and analyzing EtherHiding attacks in smart contracts"
+
+authors = [{ email = "developer@blockmage.dev", name = "Blockmage Ltd" }]
+
+maintainers = [{ email = "developer@blockmage.dev", name = "Blockmage Ltd" }]
+
+keywords = [
+  "blockchain",
+  "ethereum",
+  "phishing",
+  "security",
+  "smart-contracts",
+  "threat-intelligence",
+  "web3",
+]
+
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+
+dependencies = [
+  "anyio>=4.8.0",
+  "cyclopts>=3.24.0",
+  "evmole>=0.6.2",
+  "httpx[http2]>=0.28.1",
+  "msgspec>=0.19.0",
+  "python-dotenv>=1.0.1",
+  "structlog>=24.4.0",
+  "tenacity>=9.0.0",
+  "tqdm>=4.67.1",
+  "web3>=7.6.1",
+]
+
+[dependency-groups]
+dev = [
+  "devtools>=0.12.2",
+  "docformatter>=1.7.7",
+  "pyright>=1.1.406",
+  "ruff>=0.14.1",
+]
+
+# -------------------------------- build system --------------------------------
+[build-system]
+build-backend = "hatchling.build"
+requires = ["hatchling"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ether_unhide"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/ether_unhide/**/*.py"]
+
+# ---------------------------------- tool: uv ----------------------------------
+[tool.uv]
+compile-bytecode = true
+managed = true
+native-tls = true
+
+[tool.uv.pip]
+compile-bytecode = true
+require-hashes = true
+
+[tool.uv.workspace]
+members = []
+
+[tool.uv.sources]
+
+# ----------------------------- tool: docformatter -----------------------------
+[tool.docformatter]
+blank = false
+force = false
+make-summary-multi-line = false
+pre-summary-newline = false
+recursive = true
+style = "numpy"
+wrap-descriptions = 120
+wrap-summaries = 120
+
+# -------------------------------- tool: pytest --------------------------------
+[tool.pytest.ini_options]
+norecursedirs = [".git", ".venv"]
+python_files = ["test_*.py"]
+testpaths = ["."]
+
+addopts = [
+  "--cov-report=html",
+  "--cov=ether_unhide",
+  "--import-mode=importlib",
+  "-s",
+  "-vv",
+]
+
+# ------------------------------- tool: coverage -------------------------------
+[tool.coverage.report]
+skip_empty = "true"
+
+exclude_also = [
+  "\\.\\.\\.",
+  "\\.append(.*)",
+  "cast(.*)",
+  "if TYPE_CHECKING",
+  "if __name__ == .__main__.:",
+  "if errors",
+  "if failures",
+  "if hasattr(.*)",
+  "if missing",
+  "msg =.*",
+  "raise AssertionError",
+]
+
+[tool.coverage.html]
+directory = "reports/coverage/html"
+
+[tool.coverage.json]
+output = "reports/coverage/json/coverage.json"
+
+[tool.coverage.xml]
+output = "reports/coverage/xml/coverage.xml"
+
+# --------------------------------- tool: ruff ---------------------------------
+[tool.ruff]
+exclude = []
+force-exclude = true
+indent-width = 4
+line-length = 120
+respect-gitignore = true
+target-version = "py313"
+unsafe-fixes = true
+
+[tool.ruff.format]
+docstring-code-format = true
+docstring-code-line-length = "dynamic"
+indent-style = "space"
+line-ending = "lf"
+quote-style = "single"
+skip-magic-trailing-comma = false
+
+[tool.ruff.lint]
+fixable = ["ALL"]
+select = ["ALL"]
+unfixable = []
+
+ignore = [
+  "ANN401", # any-type
+  "BLE001", # blind-except
+  "C901",   # complex-structure
+  "COM",    # flake8-commas
+  "D1",     # undocumented-{module,class,method,...}
+  "D202",   # blank-line-after-function
+  "INP001", # implicit-namespace-package
+  "PYI021", # docstring-in-stub
+  "SIM102", # collapsible-if
+  "SLF001", # private-member-access
+  "T201",   # print,
+]
+
+[tool.ruff.lint.per-file-ignores]
+"*test*" = ["ANN", "D", "N", "Q", "S"]
+
+[tool.ruff.lint.isort]
+known-first-party = []
+
+[tool.ruff.lint.flake8-unused-arguments]
+ignore-variadic-names = true
+
+[tool.ruff.lint.flake8-annotations]
+allow-star-arg-any = true
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = "single"
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.pylint]
+allow-magic-value-types = ["float", "int", "str"]
+max-args = 20
+max-bool-expr = 10
+max-branches = 20
+max-locals = 15
+max-nested-blocks = 10
+max-positional-args = 20
+max-returns = 10
+max-statements = 75
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = []
